@@ -3,18 +3,54 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portfólio de Rafaela Souza Lima - Desenvolvedora de Sistemas com foco em soluções completas front-end e back-end.">
-  <title>Rafaela Souza Lima | Portfólio de Desenvolvimento</title>
+  <meta name="description" content="Portfólio de Ingrid Motta Santos - Desenvolvedora com foco em soluções modernas, eficientes e de alto impacto.">
+  <title>Ingrid Motta Santos | Portfólio Profissional</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- CABEÇALHO & NAVEGAÇÃO -->
-  <header class="site-header">
+  <!-- Elementos de Iluminação Ambiente de Fundo (Glow Orbs para Glassmorphism) -->
+  <div class="ambient-glow glow-1" aria-hidden="true"></div>
+  <div class="ambient-glow glow-2" aria-hidden="true"></div>
+  <div class="ambient-glow glow-3" aria-hidden="true"></div>
+
+  <!-- CUBO VÍTREO 3D DE GELO NA LATERAL ESQUERDA -->
+  <aside id="iceCubeContainer" class="ice-cube-sidebar" aria-label="Elemento Decorativo 3D - Cubo de Gelo">
+    <div class="ice-cube-scene">
+      <div id="iceCube3D" class="ice-cube" title="Cubo de Gelo Vítreo Interativo">
+        <div class="cube-face cube-front"><span>IMS</span></div>
+        <div class="cube-face cube-back"><span>2025</span></div>
+        <div class="cube-face cube-right"><span>ADS</span></div>
+        <div class="cube-face cube-left"><span>DEV</span></div>
+        <div class="cube-face cube-top"></div>
+        <div class="cube-face cube-bottom"></div>
+        <div class="cube-ice-core" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="ice-cube-glow" aria-hidden="true"></div>
+    <span class="ice-cube-hint">Role para girar</span>
+  </aside>
+
+  <!-- Quadrado Vítreo Flutuante que Acompanha o Scroll (Inferior Direito) -->
+  <aside id="glassFollower" class="floating-glass-box" aria-label="Indicador de Navegação">
+    <div class="glass-inner">
+      <div class="glass-orb-mini"></div>
+      <span class="glass-label">Ingrid.dev</span>
+      <div class="glass-progress-bar">
+        <div id="scrollProgressBar" class="glass-progress-fill"></div>
+      </div>
+      <span id="scrollPercentText" class="glass-percent">0%</span>
+    </div>
+  </aside>
+
+  <!-- CABEÇALHO & NAVEGAÇÃO VÍTREA -->
+  <header class="site-header glass-nav">
     <div class="nav-container">
-      <a href="#hero" class="brand-logo">
-        <span class="brand-dot"></span> Rafaela.dev
+      <a href="#hero" class="brand-logo" onclick="irPara('hero'); return false;">
+        <span class="brand-dot"></span>
+        <span class="brand-text">Ingrid<span class="brand-accent">.dev</span></span>
       </a>
+
       <div class="nav-right">
         <nav aria-label="Navegação Principal">
           <ul class="nav-links">
@@ -26,7 +62,8 @@
             <li><a href="#contato" onclick="irPara('contato'); return false;">Contato</a></li>
           </ul>
         </nav>
-        <button id="themeToggle" class="theme-toggle-btn" type="button" aria-label="Alternar modo de cor" title="Alternar modo claro/escuro">
+
+        <button id="themeToggle" class="theme-toggle-btn glass-btn" type="button" aria-label="Alternar modo de cor" title="Alternar modo claro/escuro">
           <span class="theme-icon">🌙</span>
           <span class="theme-text">Escuro</span>
         </button>
@@ -34,164 +71,333 @@
     </div>
   </header>
 
-  <main>
-    <!-- SEÇÃO HERO -->
-    <section id="hero" class="hero-section">
-      <div class="container">
-        <img src="https://placehold.co/130x130/2B140B/FFA94D?text=RSL" alt="Foto de perfil de Rafaela Souza Lima" class="hero-avatar">
-        <h1 class="hero-name">Rafaela Souza Lima</h1>
-        <p class="hero-bio">Desenvolvedora de sistemas apaixonada por tecnologia, atuando com projetos variados desde 2019 e focada em criar soluções eficientes, modernas e de alto impacto.</p>
-        <div class="hero-actions">
-          <a href="#projetos" class="btn btn-primary" onclick="irPara('projetos'); return false;">Ver projetos</a>
-          <button type="button" class="btn btn-secondary" onclick="clicouBotao('Download CV')">Baixar CV</button>
+  <main id="smooth-wrapper">
+    <div id="smooth-content">
+      
+      <!-- SEÇÃO HERO -->
+      <section id="hero" class="hero-section reveal-on-scroll">
+        <div class="container hero-container">
+          <div class="hero-avatar-wrapper">
+            <img src="https://placehold.co/140x140/2B140B/FFA94D?text=IMS" alt="Foto de perfil de Ingrid Motta Santos" class="hero-avatar">
+            <div class="avatar-glow"></div>
+          </div>
+          
+          <div class="hero-badge glass-badge">
+            <span class="badge-dot"></span> Disponível para novos projetos
+          </div>
+
+          <h1 class="hero-name">Ingrid Motta Santos</h1>
+          <p class="hero-subtitle">Desenvolvedora Web & Análise e Desenvolvimento de Sistemas</p>
+          <p class="hero-bio">Iniciou sua trajetória na programação em 2025, construindo aplicações interativas, modernas e focadas em usabilidade e impacto social positivo.</p>
+          
+          <div class="hero-actions">
+            <a href="#projetos" class="btn btn-primary btn-glow-red" onclick="irPara('projetos'); return false;">
+              <span>Ver Projetos</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </a>
+            <button type="button" class="btn btn-secondary btn-glow-red" onclick="clicouBotao('Download CV')">
+              <span>Baixar CV</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+            </button>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- SEÇÃO SOBRE -->
-    <section id="sobre" class="section about-section">
-      <div class="container">
-        <h2>Sobre Mim</h2>
-        <article class="card about-card">
-          <p class="about-text">
-            Sou formada em Análise e Desenvolvimento de Sistemas pela faculdade Cesmac, com experiência em projetos de front-end e back-end. Já trabalhei em empresas de tecnologia da região e em projetos freelancer, sempre focando em entregar soluções que realmente resolvem o problema do cliente. Gosto muito de café e de resolver bugs complexos com código limpo, performático e bem documentado.
-          </p>
-        </article>
-      </div>
-    </section>
+      <!-- SEÇÃO SOBRE MIM -->
+      <section id="sobre" class="section about-section reveal-on-scroll">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-tag">Perfil Profissional</span>
+            <h2>Sobre Mim</h2>
+          </div>
 
-    <!-- SEÇÃO PROJETOS -->
-    <section id="projetos" class="section">
-      <div class="container">
-        <h2>Projetos em Destaque</h2>
-        <div class="projects-grid">
-          <article class="card project-card">
-            <img src="https://placehold.co/400x220/2B140B/FFA94D?text=Sistema+de+Estoque" alt="Captura de tela do Sistema de Estoque" class="project-thumb">
-            <div class="project-body">
-              <div>
-                <h3 class="card-title">Sistema de Estoque</h3>
-                <p class="project-desc">Sistema para controlar entrada e saída de produtos de uma loja de roupas fictícia, desenvolvido com PHP e MySQL.</p>
+          <article class="glass-card about-card">
+            <div class="about-grid">
+              <div class="about-text-content">
+                <p class="about-lead">
+                  Sou estudante de Análise e Desenvolvimento de Sistemas na faculdade Uninassau, com dedicação e paixão por tecnologia desde 2025.
+                </p>
+                <p class="about-text">
+                  Tenho foco na criação de interfaces modernas, sistemas de gestão eficientes e projetos voltados para a saúde, educação e segurança da informação. Busco sempre aplicar boas práticas de desenvolvimento, código limpo e arquitetura escalável em cada solução.
+                </p>
+                <div class="skills-chips">
+                  <span class="skill-chip">HTML5 & CSS3 Moderno</span>
+                  <span class="skill-chip">JavaScript (ES6+)</span>
+                  <span class="skill-chip">React & Ecossistema</span>
+                  <span class="skill-chip">UI/UX & Glassmorphism</span>
+                  <span class="skill-chip">Gestão de Documentos</span>
+                  <span class="skill-chip">Cybersecurity Awareness</span>
+                </div>
               </div>
-              <button type="button" class="btn btn-primary" onclick="clicouBotao('Sistema de Estoque')">Ver mais</button>
+              <div class="about-stats">
+                <div class="stat-card glass-card-sm">
+                  <span class="stat-num">2025</span>
+                  <span class="stat-label">Início na Programação</span>
+                </div>
+                <div class="stat-card glass-card-sm">
+                  <span class="stat-num">Uninassau</span>
+                  <span class="stat-label">Graduação em ADS</span>
+                </div>
+                <div class="stat-card glass-card-sm">
+                  <span class="stat-num">5</span>
+                  <span class="stat-label">Projetos em Destaque</span>
+                </div>
+              </div>
             </div>
           </article>
+        </div>
+      </section>
 
-          <article class="card project-card">
-            <img src="https://placehold.co/400x220/2B140B/F59F00?text=App+de+Receitas" alt="Captura de tela do Aplicativo de Receitas" class="project-thumb">
-            <div class="project-body">
-              <div>
-                <h3 class="card-title">App de Receitas</h3>
-                <p class="project-desc">Aplicativo mobile para salvar, categorizar e organizar receitas culinárias, desenvolvido em React Native.</p>
+      <!-- SEÇÃO PROJETOS -->
+      <section id="projetos" class="section projects-section reveal-on-scroll">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-tag">Portfólio & Trabalhos</span>
+            <h2>Projetos em Destaque</h2>
+          </div>
+
+          <div class="projects-grid">
+            <!-- Projeto 1: DockCore -->
+            <article class="glass-card project-card">
+              <div class="project-thumb-container">
+                <img src="https://placehold.co/400x240/2B140B/FFA94D?text=DockCore" alt="Captura de tela do projeto DockCore" class="project-thumb">
+                <div class="project-overlay">
+                  <span class="project-badge">Gestão Médica</span>
+                </div>
               </div>
-              <button type="button" class="btn btn-primary" onclick="clicouBotao('App de Receitas')">Ver mais</button>
-            </div>
-          </article>
-
-          <article class="card project-card">
-            <img src="https://placehold.co/400x220/2B140B/E8590C?text=Studio+Yoga" alt="Captura de tela da Landing Page Studio Yoga" class="project-thumb">
-            <div class="project-body">
-              <div>
-                <h3 class="card-title">Landing Page Studio Yoga</h3>
-                <p class="project-desc">Site institucional para um estúdio de yoga fictício, com integração de formulário de agendamento de aula experimental.</p>
+              <div class="project-body">
+                <div>
+                  <h3 class="card-title">DockCore</h3>
+                  <p class="project-desc">Sistema robusto para gestão, organização e controle de acesso a documentos e prontuários médicos com alta segurança.</p>
+                </div>
+                <button type="button" class="btn btn-primary btn-glow-red" onclick="clicouBotao('DockCore')">
+                  <span>Ver Detalhes</span>
+                </button>
               </div>
-              <button type="button" class="btn btn-primary" onclick="clicouBotao('Studio Yoga')">Ver mais</button>
-            </div>
-          </article>
+            </article>
+
+            <!-- Projeto 2: Infor security -->
+            <article class="glass-card project-card">
+              <div class="project-thumb-container">
+                <img src="https://placehold.co/400x240/2B140B/F59F00?text=Infor+Security" alt="Captura de tela do site Infor security" class="project-thumb">
+                <div class="project-overlay">
+                  <span class="project-badge">Cibersegurança</span>
+                </div>
+              </div>
+              <div class="project-body">
+                <div>
+                  <h3 class="card-title">Infor security</h3>
+                  <p class="project-desc">Site informativo e educativo sobre cybersegurança com foco em conscientização e proteção de dados da população.</p>
+                </div>
+                <button type="button" class="btn btn-primary btn-glow-red" onclick="clicouBotao('Infor security')">
+                  <span>Ver Detalhes</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Projeto 3: AlfabetizaAI -->
+            <article class="glass-card project-card">
+              <div class="project-thumb-container">
+                <img src="https://placehold.co/400x240/2B140B/E8590C?text=AlfabetizaAI" alt="Captura de tela do projeto AlfabetizaAI" class="project-thumb">
+                <div class="project-overlay">
+                  <span class="project-badge">Educação & IA</span>
+                </div>
+              </div>
+              <div class="project-body">
+                <div>
+                  <h3 class="card-title">AlfabetizaAI</h3>
+                  <p class="project-desc">Plataforma interativa com suporte de IA criada para apoiar a alfabetização de crianças em ambiente hospitalar.</p>
+                </div>
+                <button type="button" class="btn btn-primary btn-glow-red" onclick="clicouBotao('AlfabetizaAI')">
+                  <span>Ver Detalhes</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Projeto 4: Calculadora -->
+            <article class="glass-card project-card">
+              <div class="project-thumb-container">
+                <img src="https://placehold.co/400x240/2B140B/D9381E?text=Calculadora" alt="Captura de tela do projeto Calculadora" class="project-thumb">
+                <div class="project-overlay">
+                  <span class="project-badge">Web Application</span>
+                </div>
+              </div>
+              <div class="project-body">
+                <div>
+                  <h3 class="card-title">Calculadora</h3>
+                  <p class="project-desc">Aplicação web interativa de calculadora com design moderno, operações matemáticas rápidas e interface responsiva.</p>
+                </div>
+                <button type="button" class="btn btn-primary btn-glow-red" onclick="clicouBotao('Calculadora')">
+                  <span>Ver Detalhes</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Projeto 5: Barber Shop -->
+            <article class="glass-card project-card">
+              <div class="project-thumb-container">
+                <img src="https://placehold.co/400x240/2B140B/FFA94D?text=Barber+Shop" alt="Captura de tela do site Barber Shop" class="project-thumb">
+                <div class="project-overlay">
+                  <span class="project-badge">Agendamento Online</span>
+                </div>
+              </div>
+              <div class="project-body">
+                <div>
+                  <h3 class="card-title">Barber Shop</h3>
+                  <p class="project-desc">Site completo para agendamento online de serviços de barbearia, seleção de barbeiros e catálogo de horários.</p>
+                </div>
+                <button type="button" class="btn btn-primary btn-glow-red" onclick="clicouBotao('Barber Shop')">
+                  <span>Ver Detalhes</span>
+                </button>
+              </div>
+            </article>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- SEÇÃO QUALIFICAÇÕES -->
-    <section id="quali" class="section">
-      <div class="container">
-        <h2>Qualificações</h2>
-        <div class="qualifications-list">
-          <div class="card qualification-item">
-            <h3><b>Curso Técnico em Informática</b> <span class="qualification-date">— Escola Técnica Estadual (2018)</span></h3>
-            <p class="qualification-desc">Carga horária de 1200 horas com foco aprofundado em lógica de programação, banco de dados e redes de computadores.</p>
+      <!-- SEÇÃO QUALIFICAÇÕES -->
+      <section id="quali" class="section qualifications-section reveal-on-scroll">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-tag">Formação & Aprendizado</span>
+            <h2>Qualificações</h2>
           </div>
 
-          <div class="card qualification-item">
-            <h3><b>Bacharelado em ADS</b> <span class="qualification-date">— Faculdade Cesmac (2019 a 2022)</span></h3>
-            <p class="qualification-desc">Trabalho de conclusão de curso sobre sistemas de recomendação inteligentes utilizando machine learning aplicado.</p>
-          </div>
+          <div class="qualifications-list">
+            <article class="glass-card qualification-item">
+              <div class="qualification-header">
+                <h3>Bacharelado em Análise e Desenvolvimento de Sistemas</h3>
+                <span class="qualification-date">Em andamento</span>
+              </div>
+              <span class="qualification-institution">Faculdade Uninassau</span>
+              <p class="qualification-desc">Graduação voltada para engenharia de software, modelagem de banco de dados, desenvolvimento web e criação de sistemas corporativos escaláveis.</p>
+            </article>
 
-          <div class="card qualification-item">
-            <h3><b>Certificação AWS Cloud Practitioner</b> <span class="qualification-date">— AWS (2023)</span></h3>
-            <p class="qualification-desc">Certificação validando competências fundamentais em infraestrutura e serviços de nuvem da Amazon Web Services.</p>
-          </div>
-        </div>
-      </div>
-    </section>
+            <article class="glass-card qualification-item">
+              <div class="qualification-header">
+                <h3>Desenvolvimento Web Full Stack & Acessibilidade</h3>
+                <span class="qualification-date">2025</span>
+              </div>
+              <span class="qualification-institution">Formação Complementar</span>
+              <p class="qualification-desc">Capacitação prática em HTML5 semântico, CSS moderno (Glassmorphism e Flexbox/Grid), JavaScript moderno e segurança da informação.</p>
+            </article>
 
-    <!-- SEÇÃO DEPOIMENTOS -->
-    <section id="depo" class="section">
-      <div class="container">
-        <h2>Depoimentos</h2>
-        <div class="testimonials-grid">
-          <div class="card testimonial-card">
-            <blockquote class="testimonial-quote">"Rafaela é extremamente dedicada e entrega tudo no prazo, super recomendo o trabalho dela."</blockquote>
-            <div>
-              <div class="testimonial-author">Carlos Eduardo Nunes</div>
-              <div class="testimonial-role">Gerente de Projetos na TechNova</div>
-            </div>
-          </div>
-
-          <div class="card testimonial-card">
-            <blockquote class="testimonial-quote">"Trabalhamos juntos em dois projetos e a comunicação dela é excelente, sempre clara nas explicações técnicas."</blockquote>
-            <div>
-              <div class="testimonial-author">Juliana Prado Santos</div>
-              <div class="testimonial-role">Designer Freelancer</div>
-            </div>
-          </div>
-
-          <div class="card testimonial-card">
-            <blockquote class="testimonial-quote">"Código limpo, bem documentado e com foco total em performance e boas práticas desde o início."</blockquote>
-            <div>
-              <div class="testimonial-author">Marcos Vinícius Alves</div>
-              <div class="testimonial-role">Tech Lead na CodeBridge</div>
-            </div>
+            <article class="glass-card qualification-item">
+              <div class="qualification-header">
+                <h3>Inovação em Saúde e Educação Digital</h3>
+                <span class="qualification-date">2025</span>
+              </div>
+              <span class="qualification-institution">Projetos Aplicados</span>
+              <p class="qualification-desc">Desenvolvimento e pesquisa em soluções com impacto social, abrangendo prontuários digitais e alfabetização hospitalar assistida por tecnologia.</p>
+            </article>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- SEÇÃO CONTATO -->
-    <section id="contato" class="section contact-section">
-      <div class="container">
-        <h2>Fale Comigo</h2>
-        <div class="card contact-container">
-          <form onsubmit="enviarMsg(event); return false;">
-            <div class="form-group">
-              <label for="inputNome" class="form-label">Nome Completo</label>
-              <input id="inputNome" type="text" class="form-input" placeholder="Seu nome" required>
-            </div>
+      <!-- SEÇÃO DEPOIMENTOS -->
+      <section id="depo" class="section testimonials-section reveal-on-scroll">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-tag">Recomendações</span>
+            <h2>Depoimentos</h2>
+          </div>
 
-            <div class="form-group">
-              <label for="inputEmail" class="form-label">E-mail</label>
-              <input id="inputEmail" type="email" class="form-input" placeholder="seuemail@exemplo.com" required>
-            </div>
+          <div class="testimonials-grid">
+            <article class="glass-card testimonial-card">
+              <div class="testimonial-quote-icon">“</div>
+              <blockquote class="testimonial-quote">
+                Ingrid demonstra uma curva de aprendizado rápida, dedicação ímpar e muito cuidado com a estética e a usabilidade dos seus projetos.
+              </blockquote>
+              <div class="testimonial-author-box">
+                <div class="testimonial-author">Carlos Eduardo Nunes</div>
+                <div class="testimonial-role">Gerente de Projetos na TechNova</div>
+              </div>
+            </article>
 
-            <div class="form-group">
-              <label for="inputMsg" class="form-label">Mensagem</label>
-              <textarea id="inputMsg" class="form-textarea" placeholder="Como posso ajudar no seu projeto?" required></textarea>
-            </div>
+            <article class="glass-card testimonial-card">
+              <div class="testimonial-quote-icon">“</div>
+              <blockquote class="testimonial-quote">
+                A criatividade da Ingrid em projetos de impacto social como o AlfabetizaAI e Infor security é inspiradora e cheia de sensibilidade técnica.
+              </blockquote>
+              <div class="testimonial-author-box">
+                <div class="testimonial-author">Juliana Prado Santos</div>
+                <div class="testimonial-role">Senior Product Designer</div>
+              </div>
+            </article>
 
-            <button type="submit" class="btn btn-primary" style="width: 100%;">Enviar Mensagem</button>
-          </form>
+            <article class="glass-card testimonial-card">
+              <div class="testimonial-quote-icon">“</div>
+              <blockquote class="testimonial-quote">
+                Código bem organizado, interesse genuíno em boas práticas e excelente comunicação. Uma desenvolvedora com grande futuro pela frente.
+              </blockquote>
+              <div class="testimonial-author-box">
+                <div class="testimonial-author">Marcos Vinícius Alves</div>
+                <div class="testimonial-role">Tech Lead na CodeBridge</div>
+              </div>
+            </article>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <!-- SEÇÃO CONTATO -->
+      <section id="contato" class="section contact-section reveal-on-scroll">
+        <div class="container">
+          <div class="section-header contact-header">
+            <span class="section-tag">Vamos Conversar</span>
+            <h2>Fale Comigo</h2>
+            <p class="section-subtitle">Tem uma ideia ou projeto em mente? Envie uma mensagem e vamos construir algo incrível juntos!</p>
+          </div>
+
+          <div class="glass-card contact-container">
+            <form id="contactForm" onsubmit="enviarMsg(event); return false;">
+              <div class="form-group">
+                <label for="inputNome" class="form-label">Nome Completo</label>
+                <input id="inputNome" type="text" class="form-input" placeholder="Seu nome" required>
+              </div>
+
+              <div class="form-group">
+                <label for="inputEmail" class="form-label">E-mail</label>
+                <input id="inputEmail" type="email" class="form-input" placeholder="seuemail@exemplo.com" required>
+              </div>
+
+              <div class="form-group">
+                <label for="inputMsg" class="form-label">Mensagem</label>
+                <textarea id="inputMsg" class="form-textarea" placeholder="Descreva brevemente sua ideia ou projeto..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-glow-red" style="width: 100%;">
+                <span>Enviar Mensagem</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+    </div>
   </main>
 
-  <!-- RODAPÉ -->
-  <footer class="site-footer">
+  <!-- RODAPÉ VÍTREO -->
+  <footer class="site-footer glass-footer">
     <div class="footer-content">
-      <p class="footer-copy">© <span id="anoAtual">2026</span> Rafaela Souza Lima. Todos os direitos reservados.</p>
-      <div class="social-links" aria-label="Redes Sociais">
-        <button type="button" class="social-btn" onclick="clicouBotao('GitHub')">GitHub</button>
-        <button type="button" class="social-btn" onclick="clicouBotao('LinkedIn')">LinkedIn</button>
-        <button type="button" class="social-btn" onclick="clicouBotao('Instagram')">Instagram</button>
+      <div class="footer-brand">
+        <span class="brand-dot"></span>
+        <span class="brand-text">Ingrid<span class="brand-accent">.dev</span></span>
+      </div>
+      <p class="footer-copy">© <span id="anoAtual">2026</span> Ingrid Motta Santos. Criado com design moderno, efeitos vítreos e performance.</p>
+      <div class="social-links" aria-label="Redes Sociais e Contato">
+        <a href="https://github.com/Ingrid-Motta06" target="_blank" rel="noopener noreferrer" class="social-btn btn-glow-red">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          GitHub
+        </a>
+        <a href="https://www.linkedin.com/in/ingrid-motta-santos-baa446406/" target="_blank" rel="noopener noreferrer" class="social-btn btn-glow-red">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          LinkedIn
+        </a>
+        <a href="mailto:ingrid.motta.santos.06@gmail.com" class="social-btn btn-glow-red">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          E-mail
+        </a>
       </div>
     </div>
   </footer>

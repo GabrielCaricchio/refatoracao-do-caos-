@@ -1,71 +1,94 @@
 /* ==========================================================================
-   Design Tokens & Variáveis CSS (Cores Quentes: Laranja, Amarelo e Vermelho)
+   Design Tokens & Cores Quentes com Glassmorphism & Luz Vermelho Escuro
    ========================================================================== */
 :root {
-  /* Paleta Base Quente (Laranja, Amarelo e Vermelho) */
+  /* Paleta Quente Principal (Laranja, Amarelo e Vermelho) */
   --color-warm-red: #D9381E;
-  --color-warm-red-dark: #A6220E;
-  --color-warm-red-deep: #420C13;
+  --color-warm-red-dark: #8F1515;
+  --color-warm-red-glow: #A81414;
   --color-warm-orange: #E8590C;
   --color-warm-orange-light: #FFA94D;
   --color-warm-yellow: #F59F00;
   --color-warm-yellow-light: #FFE066;
-  --color-warm-yellow-subtle: #FFF9DB;
 
-  /* Modo Claro (Padrão) */
-  --bg-main: #FFF8F0;
-  --bg-header: #2B140B;
-  --bg-footer: #380C12;
-  --bg-card: #FFFFFF;
-  --bg-card-highlight: #FFF3E6;
-  --bg-input: #FFFFFF;
+  /* Efeito de Gelo Vítreo (Ice Glass) */
+  --ice-bg: rgba(225, 253, 254, 0.28);
+  --ice-bg-specular: linear-gradient(135deg, rgba(255, 255, 255, 0.75) 0%, rgba(225, 253, 254, 0.2) 50%, rgba(255, 255, 255, 0.6) 100%);
+  --ice-border: rgba(255, 255, 255, 0.85);
+  --ice-glow: 0 0 25px rgba(225, 253, 254, 0.6), 0 0 50px rgba(232, 89, 12, 0.25);
+  --ice-core-glow: rgba(225, 253, 254, 0.8);
 
-  --text-main: #2C1A12;
-  --text-heading: #2B140B;
+  /* Modo Claro Vítreo */
+  --bg-main: #FAF3EC;
+  --bg-header: rgba(43, 20, 11, 0.85);
+  --bg-footer: rgba(48, 12, 17, 0.92);
+  
+  /* Glassmorphism Tokens (Light) */
+  --glass-bg: rgba(255, 255, 255, 0.65);
+  --glass-bg-hover: rgba(255, 255, 255, 0.82);
+  --glass-border: rgba(255, 255, 255, 0.7);
+  --glass-border-glow: rgba(232, 89, 12, 0.4);
+  --glass-shadow: 0 8px 32px 0 rgba(43, 20, 11, 0.08);
+  --glass-shadow-hover: 0 16px 40px 0 rgba(217, 56, 30, 0.16);
+  --glass-blur: blur(14px) saturate(180%);
+
+  --text-main: #24140D;
+  --text-heading: #24140D;
   --text-card-title: #C92A2A;
-  --text-muted: #7A6256;
-  --text-light: #FFF4EB;
+  --text-muted: #6E564B;
+  --text-light: #FFF5EC;
 
   --nav-link-color: #FFE6D5;
   --nav-link-hover: #FFA94D;
 
   --btn-cta-bg: #D9381E;
-  --btn-cta-hover: #B0250F;
+  --btn-cta-hover: #B8220C;
   --btn-cta-text: #FFFFFF;
 
   --btn-secondary-bg: #E8590C;
   --btn-secondary-hover: #C2410C;
   --btn-secondary-text: #FFFFFF;
 
-  --btn-theme-bg: rgba(255, 230, 213, 0.15);
-  --btn-theme-border: rgba(255, 230, 213, 0.3);
-  --btn-theme-text: #FFE6D5;
-  --btn-theme-hover: #FFA94D;
+  --glow-red: 0 0 20px rgba(168, 20, 20, 0.55), 0 0 35px rgba(120, 10, 10, 0.35);
+  --glow-red-hover: 0 0 28px rgba(217, 56, 30, 0.8), 0 0 45px rgba(168, 20, 20, 0.5);
 
-  --border-subtle: rgba(232, 89, 12, 0.2);
-  --border-input: #F59F00;
+  --border-input: rgba(245, 159, 0, 0.6);
   --focus-outline: #E8590C;
-  --card-shadow: 0 4px 18px rgba(66, 12, 19, 0.08);
-  --card-shadow-hover: 0 8px 24px rgba(232, 89, 12, 0.18);
 
-  /* Transições Suaves */
-  --transition-fast: 0.2s ease;
-  --transition-default: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+  --ambient-1: rgba(232, 89, 12, 0.18);
+  --ambient-2: rgba(217, 56, 30, 0.15);
+  --ambient-3: rgba(245, 159, 0, 0.15);
+
+  --transition-fast: 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-default: 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Modo Escuro */
+/* Modo Escuro Vítreo */
 [data-theme="dark"] {
-  --bg-main: #140E0C;
-  --bg-header: #0E0908;
-  --bg-footer: #1A070B;
-  --bg-card: #1F1512;
-  --bg-card-highlight: #2A1C17;
-  --bg-input: #261A16;
+  --bg-main: #0F0A08;
+  --bg-header: rgba(14, 9, 8, 0.85);
+  --bg-footer: rgba(22, 7, 10, 0.94);
+
+  /* Efeito de Gelo Vítreo (Ice Glass - Dark) */
+  --ice-bg: rgba(225, 253, 254, 0.15);
+  --ice-bg-specular: linear-gradient(135deg, rgba(255, 255, 255, 0.6) 0%, rgba(225, 253, 254, 0.12) 50%, rgba(255, 255, 255, 0.4) 100%);
+  --ice-border: rgba(225, 253, 254, 0.6);
+  --ice-glow: 0 0 30px rgba(225, 253, 254, 0.4), 0 0 50px rgba(217, 56, 30, 0.4);
+  --ice-core-glow: rgba(225, 253, 254, 0.9);
+
+  /* Glassmorphism Tokens (Dark) */
+  --glass-bg: rgba(32, 20, 16, 0.6);
+  --glass-bg-hover: rgba(45, 27, 22, 0.78);
+  --glass-border: rgba(255, 169, 77, 0.18);
+  --glass-border-glow: rgba(255, 107, 107, 0.5);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+  --glass-shadow-hover: 0 16px 45px 0 rgba(217, 56, 30, 0.28);
+  --glass-blur: blur(16px) saturate(200%);
 
   --text-main: #FDF2EB;
   --text-heading: #FFD8A8;
   --text-card-title: #FFA94D;
-  --text-muted: #C2ABA0;
+  --text-muted: #BBA397;
   --text-light: #FDF2EB;
 
   --nav-link-color: #FFD8A8;
@@ -77,18 +100,17 @@
 
   --btn-secondary-bg: #D97706;
   --btn-secondary-hover: #F59E0B;
-  --btn-secondary-text: #140E0C;
+  --btn-secondary-text: #0F0A08;
 
-  --btn-theme-bg: rgba(255, 216, 168, 0.15);
-  --btn-theme-border: rgba(255, 216, 168, 0.3);
-  --btn-theme-text: #FFD8A8;
-  --btn-theme-hover: #FFA94D;
+  --glow-red: 0 0 24px rgba(224, 49, 49, 0.65), 0 0 40px rgba(143, 21, 21, 0.5);
+  --glow-red-hover: 0 0 32px rgba(255, 107, 107, 0.85), 0 0 55px rgba(224, 49, 49, 0.65);
 
-  --border-subtle: rgba(255, 169, 77, 0.25);
-  --border-input: #F59F00;
+  --border-input: rgba(255, 169, 77, 0.4);
   --focus-outline: #FFA94D;
-  --card-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
-  --card-shadow-hover: 0 8px 24px rgba(245, 159, 0, 0.15);
+
+  --ambient-1: rgba(217, 56, 30, 0.16);
+  --ambient-2: rgba(232, 89, 12, 0.14);
+  --ambient-3: rgba(143, 21, 21, 0.22);
 }
 
 /* ==========================================================================
@@ -108,180 +130,460 @@ body {
   font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
   background-color: var(--bg-main);
   color: var(--text-main);
-  line-height: 1.6;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  line-height: 1.65;
+  overflow-x: hidden;
+  transition: background-color 0.4s ease, color 0.4s ease;
+  position: relative;
+  min-height: 100vh;
 }
 
-/* Foco acessível WCAG */
+/* ==========================================================================
+   Elementos de Iluminação Ambiente (Glow Orbs de Fundo)
+   ========================================================================== */
+.ambient-glow {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(110px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.85;
+  animation: pulseOrb 12s infinite alternate ease-in-out;
+}
+
+.glow-1 {
+  width: 480px;
+  height: 480px;
+  background: var(--ambient-1);
+  top: -100px;
+  right: -100px;
+}
+
+.glow-2 {
+  width: 550px;
+  height: 550px;
+  background: var(--ambient-2);
+  top: 40%;
+  left: -150px;
+  animation-delay: -4s;
+}
+
+.glow-3 {
+  width: 450px;
+  height: 450px;
+  background: var(--ambient-3);
+  bottom: 50px;
+  right: -80px;
+  animation-delay: -8s;
+}
+
+@keyframes pulseOrb {
+  0% { transform: scale(1) translate(0, 0); }
+  50% { transform: scale(1.15) translate(30px, -20px); }
+  100% { transform: scale(0.95) translate(-20px, 30px); }
+}
+
+/* ==========================================================================
+   Cubo 3D de Gelo Vítreo (Lateral Esquerda)
+   ========================================================================== */
+.ice-cube-sidebar {
+  position: fixed;
+  left: 35px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 98;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  pointer-events: auto;
+  user-select: none;
+  transition: opacity 0.4s ease;
+}
+
+.ice-cube-scene {
+  width: 80px;
+  height: 80px;
+  perspective: 600px;
+  cursor: grab;
+}
+
+.ice-cube-scene:active {
+  cursor: grabbing;
+}
+
+.ice-cube {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(20deg) rotateY(30deg);
+  will-change: transform;
+  transition: transform 0.1s ease-out;
+}
+
+/* Faces do Cubo com Efeito de Gelo Esculpido e Reflexo */
+.cube-face {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  background: var(--ice-bg-specular);
+  border: 1.5px solid var(--ice-border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: inset 0 0 16px rgba(225, 253, 254, 0.45), 0 0 10px rgba(225, 253, 254, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--text-heading);
+  letter-spacing: 1px;
+  border-radius: 8px;
+}
+
+.cube-front  { transform: rotateY(0deg) translateZ(40px); }
+.cube-back   { transform: rotateY(180deg) translateZ(40px); }
+.cube-right  { transform: rotateY(90deg) translateZ(40px); }
+.cube-left   { transform: rotateY(-90deg) translateZ(40px); }
+.cube-top    { transform: rotateX(90deg) translateZ(40px); }
+.cube-bottom { transform: rotateX(-90deg) translateZ(40px); }
+
+/* Núcleo de Luz do Gelo */
+.cube-ice-core {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  top: 24px;
+  left: 24px;
+  background: radial-gradient(circle, var(--ice-core-glow) 0%, rgba(217, 56, 30, 0.5) 80%, transparent 100%);
+  border-radius: 50%;
+  transform: translateZ(0);
+  filter: blur(4px);
+  animation: pulseIceCore 3s infinite alternate ease-in-out;
+}
+
+@keyframes pulseIceCore {
+  0% { transform: scale(0.8) translateZ(0); opacity: 0.6; }
+  100% { transform: scale(1.3) translateZ(0); opacity: 1; }
+}
+
+.ice-cube-glow {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  top: -10px;
+  left: -10px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(225, 253, 254, 0.35) 0%, rgba(232, 89, 12, 0.15) 70%, transparent 100%);
+  filter: blur(15px);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.ice-cube-hint {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  background: var(--glass-bg);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--glass-border);
+  padding: 3px 8px;
+  border-radius: 10px;
+  opacity: 0.8;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Quadrado Vítreo Flutuante que Acompanha o Scroll (Inferior Direito)
+   ========================================================================== */
+.floating-glass-box {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  z-index: 99;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  padding: 12px 18px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15), inset 0 1px 1px rgba(255, 255, 255, 0.3);
+  transition: transform 0.25s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.floating-glass-box:hover {
+  transform: translateY(-4px) scale(1.03);
+  border-color: var(--glass-border-glow);
+  box-shadow: var(--glow-red), 0 14px 35px rgba(0, 0, 0, 0.2);
+}
+
+.glass-inner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.glass-orb-mini {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-warm-red);
+  box-shadow: 0 0 8px var(--color-warm-red);
+  animation: blinkOrb 2s infinite ease-in-out;
+}
+
+@keyframes blinkOrb {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.85); }
+}
+
+.glass-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-main);
+  letter-spacing: 0.5px;
+}
+
+.glass-progress-bar {
+  width: 50px;
+  height: 6px;
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+[data-theme="dark"] .glass-progress-bar {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.glass-progress-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-warm-yellow), var(--color-warm-orange), var(--color-warm-red));
+  border-radius: 4px;
+  transition: width 0.1s ease-out;
+}
+
+.glass-percent {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-card-title);
+  min-width: 32px;
+}
+
+/* ==========================================================================
+   Foco Acessível & Animações de Scroll
+   ========================================================================== */
 :focus-visible {
   outline: 2px solid var(--focus-outline);
   outline-offset: 3px;
 }
 
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 /* ==========================================================================
-   Tipografia
+   Containers & Layout Estrutural
    ========================================================================== */
+.container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.section {
+  padding: 6rem 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.section-header {
+  margin-bottom: 3rem;
+  text-align: left;
+}
+
+.section-tag {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--color-warm-orange);
+  margin-bottom: 0.5rem;
+}
+
 h1, h2, h3, h4 {
   color: var(--text-heading);
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.25;
 }
 
 h1 {
-  font-size: 2.75rem;
+  font-size: 3rem;
+  letter-spacing: -0.5px;
 }
 
 h2 {
-  font-size: 2rem;
-  margin-bottom: 1.5rem;
-  color: var(--text-heading);
-  position: relative;
-  display: inline-block;
-}
-
-h2::after {
-  content: '';
-  display: block;
-  width: 48px;
-  height: 4px;
-  background: linear-gradient(90deg, var(--color-warm-red), var(--color-warm-orange), var(--color-warm-yellow));
-  border-radius: 2px;
-  margin-top: 6px;
-}
-
-.contact-section h2::after {
-  margin-left: auto;
-  margin-right: auto;
-}
-
-h3 {
-  font-size: 1.5rem;
-  margin-bottom: 1rem;
-}
-
-p {
-  margin-bottom: 1rem;
+  font-size: 2.25rem;
+  letter-spacing: -0.5px;
 }
 
 /* ==========================================================================
-   Componentes & Botões
+   Efeito Vítreo nos Cards (Glass Cards)
    ========================================================================== */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 10px 22px;
-  font-size: 0.95rem;
-  font-weight: 600;
-  border-radius: 24px;
-  border: 1px solid transparent;
-  cursor: pointer;
-  text-decoration: none;
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: var(--glass-shadow), inset 0 1px 1px rgba(255, 255, 255, 0.4);
   transition: var(--transition-default);
+  position: relative;
+  overflow: hidden;
 }
 
-.btn-primary {
-  background-color: var(--btn-cta-bg);
-  color: var(--btn-cta-text);
-  box-shadow: 0 4px 12px rgba(217, 56, 30, 0.25);
+.glass-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-warm-orange-light), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
 }
 
-.btn-primary:hover {
-  background-color: var(--btn-cta-hover);
-  box-shadow: 0 6px 16px rgba(217, 56, 30, 0.4);
-  transform: translateY(-2px);
+.glass-card:hover {
+  background: var(--glass-bg-hover);
+  border-color: var(--glass-border-glow);
+  box-shadow: var(--glass-shadow-hover);
+  transform: translateY(-5px);
 }
 
-.btn-secondary {
-  background-color: var(--btn-secondary-bg);
-  color: var(--btn-secondary-text);
-  box-shadow: 0 4px 12px rgba(232, 89, 12, 0.25);
-}
-
-.btn-secondary:hover {
-  background-color: var(--btn-secondary-hover);
-  box-shadow: 0 6px 16px rgba(232, 89, 12, 0.4);
-  transform: translateY(-2px);
-}
-
-.card {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: 12px;
-  padding: 1.5rem;
-  box-shadow: var(--card-shadow);
-  transition: var(--transition-default);
-}
-
-.card:hover {
-  border-color: var(--color-warm-orange);
-  box-shadow: var(--card-shadow-hover);
-  transform: translateY(-3px);
+.glass-card:hover::before {
+  opacity: 1;
 }
 
 .card-title {
   color: var(--text-card-title);
   font-weight: 700;
-  font-size: 1.25rem;
-  margin-top: 0.75rem;
-  margin-bottom: 0.5rem;
-}
-
-.text-muted {
-  color: var(--text-muted);
-}
-
-.container {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 0 1.5rem;
-}
-
-.section {
-  padding: 5rem 1.5rem;
+  font-size: 1.35rem;
+  margin-bottom: 0.6rem;
 }
 
 /* ==========================================================================
-   Header, Navegação & Toggle de Tema
+   Botões com Efeitos de Luz Vermelho Escuro (Glowing Buttons)
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 12px 26px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: 30px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: var(--transition-default);
+  position: relative;
+  z-index: 2;
+}
+
+/* Efeito de Luz Vermelho Escuro nos Botões */
+.btn-glow-red {
+  box-shadow: var(--glow-red);
+}
+
+.btn-glow-red:hover {
+  box-shadow: var(--glow-red-hover);
+  transform: translateY(-2px) scale(1.02);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--btn-cta-bg), var(--color-warm-red-dark));
+  color: var(--btn-cta-text);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, var(--btn-cta-hover), var(--color-warm-red));
+}
+
+.btn-secondary {
+  background: linear-gradient(135deg, var(--btn-secondary-bg), var(--color-warm-orange));
+  color: var(--btn-secondary-text);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.btn-secondary:hover {
+  background: linear-gradient(135deg, var(--btn-secondary-hover), var(--color-warm-orange-light));
+}
+
+/* ==========================================================================
+   Header & Navegação Vítrea
    ========================================================================== */
 .site-header {
-  background-color: var(--bg-header);
-  color: var(--text-light);
   position: sticky;
   top: 0;
   z-index: 100;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
-  transition: background-color 0.3s ease;
+  transition: var(--transition-default);
+}
+
+.glass-nav {
+  background: var(--bg-header);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
 }
 
 .nav-container {
-  max-width: 1100px;
+  max-width: 1140px;
   margin: 0 auto;
-  padding: 0.9rem 1.5rem;
+  padding: 1rem 1.5rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 1rem;
 }
 
 .brand-logo {
-  font-size: 1.35rem;
-  font-weight: 700;
+  font-size: 1.4rem;
+  font-weight: 800;
   color: var(--text-light);
   text-decoration: none;
-  letter-spacing: 0.5px;
   display: flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.5rem;
 }
 
 .brand-dot {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
   background: var(--color-warm-yellow);
+  box-shadow: 0 0 10px var(--color-warm-yellow);
+}
+
+.brand-accent {
+  color: var(--color-warm-orange-light);
 }
 
 .nav-right {
@@ -293,7 +595,7 @@ p {
 .nav-links {
   display: flex;
   list-style: none;
-  gap: 1.25rem;
+  gap: 1rem;
 }
 
 .nav-links a {
@@ -301,104 +603,214 @@ p {
   text-decoration: none;
   font-weight: 500;
   font-size: 0.95rem;
-  transition: var(--transition-default);
-  padding: 0.3rem 0.5rem;
-  border-radius: 6px;
+  padding: 0.4rem 0.8rem;
+  border-radius: 12px;
+  transition: var(--transition-fast);
 }
 
 .nav-links a:hover {
   color: var(--nav-link-hover);
-  background-color: rgba(255, 169, 77, 0.12);
+  background: rgba(255, 169, 77, 0.15);
 }
 
-/* Botão de Alternância de Tema */
-.theme-toggle-btn {
+.theme-toggle-btn.glass-btn {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  background-color: var(--btn-theme-bg);
-  border: 1px solid var(--btn-theme-border);
-  color: var(--btn-theme-text);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--nav-link-color);
   padding: 6px 14px;
   border-radius: 20px;
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
-  transition: var(--transition-default);
+  transition: var(--transition-fast);
 }
 
-.theme-toggle-btn:hover {
-  background-color: var(--color-warm-orange);
+.theme-toggle-btn.glass-btn:hover {
+  background: var(--color-warm-orange);
   border-color: var(--color-warm-orange);
   color: #FFFFFF;
-  transform: scale(1.04);
-}
-
-.theme-icon {
-  font-size: 1rem;
-  display: inline-block;
-  transition: transform 0.3s ease;
-}
-
-.theme-toggle-btn:hover .theme-icon {
-  transform: rotate(15deg);
+  box-shadow: var(--glow-red);
 }
 
 /* ==========================================================================
-   Seção Hero
+   Seção Hero Moderna
    ========================================================================== */
 .hero-section {
-  background: linear-gradient(180deg, var(--bg-card-highlight) 0%, var(--bg-main) 100%);
+  padding: 7rem 1.5rem 5rem;
   text-align: center;
-  padding: 5rem 1.5rem 4rem;
+}
+
+.hero-container {
+  max-width: 800px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-avatar-wrapper {
+  position: relative;
+  margin-bottom: 1.5rem;
 }
 
 .hero-avatar {
-  width: 130px;
-  height: 130px;
+  width: 140px;
+  height: 140px;
   border-radius: 50%;
-  border: 4px solid var(--color-warm-orange);
+  border: 3px solid rgba(255, 255, 255, 0.8);
   object-fit: cover;
-  box-shadow: 0 8px 20px rgba(232, 89, 12, 0.25);
-  transition: transform 0.3s ease;
+  position: relative;
+  z-index: 2;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
 }
 
-.hero-avatar:hover {
-  transform: scale(1.05);
+.avatar-glow {
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  right: -6px;
+  bottom: -6px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-warm-red), var(--color-warm-orange), var(--color-warm-yellow));
+  z-index: 1;
+  filter: blur(10px);
+  opacity: 0.75;
+  animation: rotateGlow 8s linear infinite;
+}
+
+@keyframes rotateGlow {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.glass-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  padding: 6px 16px;
+  border-radius: 30px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 1.25rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #2b8a3e;
+  box-shadow: 0 0 8px #2b8a3e;
 }
 
 .hero-name {
-  color: var(--text-heading);
-  margin-top: 1.25rem;
-  font-size: 2.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.hero-subtitle {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-warm-orange);
+  margin-bottom: 1rem;
 }
 
 .hero-bio {
+  font-size: 1.1rem;
   color: var(--text-muted);
-  font-size: 1.15rem;
   max-width: 650px;
-  margin: 1rem auto 2rem;
+  margin-bottom: 2rem;
 }
 
 .hero-actions {
   display: flex;
-  justify-content: center;
-  gap: 1rem;
+  gap: 1.25rem;
   flex-wrap: wrap;
+  justify-content: center;
 }
 
 /* ==========================================================================
    Seção Sobre Mim
    ========================================================================== */
-.about-section .about-card {
-  background-color: var(--bg-card);
-  border-left: 5px solid var(--color-warm-red);
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.about-lead {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text-heading);
+  margin-bottom: 1rem;
 }
 
 .about-text {
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+}
+
+.skills-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.skill-chip {
+  background: rgba(232, 89, 12, 0.12);
+  border: 1px solid rgba(232, 89, 12, 0.25);
   color: var(--text-main);
-  line-height: 1.8;
-  max-width: 800px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: var(--transition-fast);
+}
+
+.skill-chip:hover {
+  background: var(--color-warm-orange);
+  color: #FFFFFF;
+  box-shadow: 0 0 12px var(--color-warm-orange);
+}
+
+.about-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.glass-card-sm {
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+[data-theme="dark"] .glass-card-sm {
+  background: rgba(30, 18, 14, 0.4);
+}
+
+.stat-num {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--color-warm-red);
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  color: var(--text-muted);
 }
 
 /* ==========================================================================
@@ -406,36 +818,62 @@ p {
    ========================================================================== */
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
 }
 
 .project-card {
   display: flex;
   flex-direction: column;
-  height: 100%;
+  padding: 0;
+}
+
+.project-thumb-container {
+  position: relative;
+  overflow: hidden;
+  height: 200px;
 }
 
 .project-thumb {
   width: 100%;
-  height: 160px;
+  height: 100%;
   object-fit: cover;
-  border-radius: 8px;
-  border: 1px solid var(--border-subtle);
+  transition: transform 0.5s ease;
+}
+
+.project-card:hover .project-thumb {
+  transform: scale(1.06);
+}
+
+.project-overlay {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+
+.project-badge {
+  background: rgba(43, 20, 11, 0.85);
+  backdrop-filter: blur(8px);
+  color: var(--color-warm-yellow);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .project-body {
+  padding: 1.75rem;
   display: flex;
   flex-direction: column;
-  flex-grow: 1;
   justify-content: space-between;
-  margin-top: 0.5rem;
+  flex-grow: 1;
 }
 
 .project-desc {
   font-size: 0.95rem;
   color: var(--text-muted);
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.5rem;
 }
 
 /* ==========================================================================
@@ -444,29 +882,45 @@ p {
 .qualifications-list {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 1.25rem;
 }
 
 .qualification-item {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-subtle);
   border-left: 4px solid var(--color-warm-orange);
 }
 
-.qualification-item b {
-  color: var(--color-warm-orange);
+.qualification-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.25rem;
+}
+
+.qualification-header h3 {
+  font-size: 1.2rem;
+  color: var(--text-heading);
 }
 
 .qualification-date {
-  color: var(--color-warm-yellow);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-warm-red);
+  background: rgba(217, 56, 30, 0.1);
+  padding: 3px 10px;
+  border-radius: 12px;
+}
+
+.qualification-institution {
   font-size: 0.9rem;
   font-weight: 600;
+  color: var(--color-warm-orange);
+  display: block;
+  margin-bottom: 0.5rem;
 }
 
 .qualification-desc {
   font-size: 0.9rem;
   color: var(--text-muted);
-  margin-top: 0.35rem;
 }
 
 /* ==========================================================================
@@ -474,26 +928,41 @@ p {
    ========================================================================== */
 .testimonials-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
 }
 
 .testimonial-card {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  border-top: 3px solid var(--color-warm-yellow);
+}
+
+.testimonial-quote-icon {
+  font-size: 3rem;
+  line-height: 1;
+  color: var(--color-warm-orange-light);
+  opacity: 0.6;
+  margin-bottom: 0.5rem;
 }
 
 .testimonial-quote {
   font-style: italic;
+  font-size: 0.98rem;
   color: var(--text-main);
-  margin-bottom: 1rem;
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+}
+
+.testimonial-author-box {
+  border-top: 1px solid var(--glass-border);
+  padding-top: 1rem;
 }
 
 .testimonial-author {
   font-weight: 700;
   color: var(--text-card-title);
+  font-size: 1rem;
 }
 
 .testimonial-role {
@@ -502,112 +971,159 @@ p {
 }
 
 /* ==========================================================================
-   Seção Contato & Formulário (Centralizado)
+   Seção Contato & Formulário
    ========================================================================== */
 .contact-section {
   text-align: center;
 }
 
-.contact-section h2 {
+.contact-header {
   text-align: center;
+  max-width: 600px;
+  margin: 0 auto 3rem;
+}
+
+.section-subtitle {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  margin-top: 0.5rem;
 }
 
 .contact-container {
-  max-width: 500px;
+  max-width: 550px;
   margin: 0 auto;
   text-align: left;
-  border-top: 4px solid var(--color-warm-red);
 }
 
 .form-group {
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.5rem;
 }
 
 .form-label {
   display: block;
   font-weight: 600;
-  margin-bottom: 0.35rem;
-  color: var(--text-main);
+  margin-bottom: 0.4rem;
+  color: var(--text-heading);
   font-size: 0.95rem;
 }
 
 .form-input,
 .form-textarea {
   width: 100%;
-  padding: 10px 14px;
-  background-color: var(--bg-input);
-  color: var(--text-main);
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.6);
   border: 1.5px solid var(--border-input);
-  border-radius: 8px;
+  border-radius: 12px;
+  color: var(--text-main);
   font-family: inherit;
   font-size: 0.95rem;
-  transition: var(--transition-default);
+  transition: var(--transition-fast);
+}
+
+[data-theme="dark"] .form-input,
+[data-theme="dark"] .form-textarea {
+  background: rgba(26, 16, 13, 0.6);
 }
 
 .form-input:focus,
 .form-textarea:focus {
+  background: var(--glass-bg-hover);
   border-color: var(--color-warm-red);
-  box-shadow: 0 0 0 3px rgba(232, 89, 12, 0.25);
+  box-shadow: 0 0 0 3px rgba(217, 56, 30, 0.25), var(--glow-red);
   outline: none;
 }
 
 .form-textarea {
-  min-height: 100px;
+  min-height: 120px;
   resize: vertical;
 }
 
 /* ==========================================================================
-   Rodapé
+   Rodapé Vítreo & Links Sociais
    ========================================================================== */
 .site-footer {
-  background-color: var(--bg-footer);
-  color: var(--text-light);
-  padding: 2.5rem 1.5rem;
+  position: relative;
+  z-index: 1;
+  padding: 3rem 1.5rem;
   text-align: center;
-  transition: background-color 0.3s ease;
+}
+
+.glass-footer {
+  background: var(--bg-footer);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .footer-content {
-  max-width: 1100px;
+  max-width: 1140px;
   margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-light);
 }
 
 .footer-copy {
-  color: var(--text-light);
-  font-size: 0.95rem;
-  margin-bottom: 1rem;
+  color: rgba(255, 245, 236, 0.75);
+  font-size: 0.9rem;
 }
 
 .social-links {
   display: flex;
-  justify-content: center;
-  gap: 0.75rem;
+  gap: 0.85rem;
   flex-wrap: wrap;
+  justify-content: center;
 }
 
 .social-btn {
-  background-color: rgba(255, 230, 213, 0.1);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   color: var(--text-light);
-  border: 1px solid rgba(255, 230, 213, 0.25);
-  padding: 8px 16px;
+  padding: 9px 20px;
   border-radius: 20px;
-  font-size: 0.85rem;
+  font-size: 0.9rem;
+  font-weight: 600;
   cursor: pointer;
   text-decoration: none;
-  transition: var(--transition-default);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: var(--transition-fast);
 }
 
 .social-btn:hover {
-  background-color: var(--color-warm-orange);
-  border-color: var(--color-warm-orange);
+  background: var(--color-warm-red);
+  border-color: var(--color-warm-red);
   color: #FFFFFF;
-  transform: translateY(-1px);
 }
 
 /* ==========================================================================
    Responsividade
    ========================================================================== */
-@media (max-width: 768px) {
+@media (max-width: 1200px) {
+  .ice-cube-sidebar {
+    left: 15px;
+    transform: translateY(-50%) scale(0.85);
+  }
+}
+
+@media (max-width: 1024px) {
+  .ice-cube-sidebar {
+    display: none; /* Oculta em tablets e mobile para priorizar a leitura */
+  }
+}
+
+@media (max-width: 850px) {
   .nav-container {
     flex-direction: column;
     gap: 1rem;
@@ -622,14 +1138,28 @@ p {
   .nav-links {
     flex-wrap: wrap;
     justify-content: center;
-    gap: 0.75rem;
+    gap: 0.5rem;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
   }
 
   h1 {
-    font-size: 2.2rem;
+    font-size: 2.3rem;
+  }
+
+  h2 {
+    font-size: 1.8rem;
   }
 
   .section {
-    padding: 3.5rem 1rem;
+    padding: 4rem 1rem;
+  }
+
+  .floating-glass-box {
+    bottom: 15px;
+    right: 15px;
+    padding: 8px 12px;
   }
 }
