@@ -183,11 +183,11 @@ body {
 }
 
 /* ==========================================================================
-   Cubo 3D de Gelo Vítreo (Lateral Esquerda)
+   Cubo 3D de Gelo Vítreo (Lateral Direita)
    ========================================================================== */
 .ice-cube-sidebar {
   position: fixed;
-  left: 35px;
+  right: 35px;
   top: 50%;
   transform: translateY(-50%);
   z-index: 98;
@@ -278,21 +278,6 @@ body {
   filter: blur(15px);
   z-index: -1;
   pointer-events: none;
-}
-
-.ice-cube-hint {
-  font-size: 0.68rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  color: var(--text-muted);
-  background: var(--glass-bg);
-  backdrop-filter: blur(6px);
-  border: 1px solid var(--glass-border);
-  padding: 3px 8px;
-  border-radius: 10px;
-  opacity: 0.8;
-  white-space: nowrap;
 }
 
 /* ==========================================================================
@@ -1112,7 +1097,7 @@ h2 {
    ========================================================================== */
 @media (max-width: 1200px) {
   .ice-cube-sidebar {
-    left: 15px;
+    right: 15px;
     transform: translateY(-50%) scale(0.85);
   }
 }
