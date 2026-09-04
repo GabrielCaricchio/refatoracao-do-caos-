@@ -1,0 +1,635 @@
+/* ==========================================================================
+   Design Tokens & Variáveis CSS (Cores Quentes: Laranja, Amarelo e Vermelho)
+   ========================================================================== */
+:root {
+  /* Paleta Base Quente (Laranja, Amarelo e Vermelho) */
+  --color-warm-red: #D9381E;
+  --color-warm-red-dark: #A6220E;
+  --color-warm-red-deep: #420C13;
+  --color-warm-orange: #E8590C;
+  --color-warm-orange-light: #FFA94D;
+  --color-warm-yellow: #F59F00;
+  --color-warm-yellow-light: #FFE066;
+  --color-warm-yellow-subtle: #FFF9DB;
+
+  /* Modo Claro (Padrão) */
+  --bg-main: #FFF8F0;
+  --bg-header: #2B140B;
+  --bg-footer: #380C12;
+  --bg-card: #FFFFFF;
+  --bg-card-highlight: #FFF3E6;
+  --bg-input: #FFFFFF;
+
+  --text-main: #2C1A12;
+  --text-heading: #2B140B;
+  --text-card-title: #C92A2A;
+  --text-muted: #7A6256;
+  --text-light: #FFF4EB;
+
+  --nav-link-color: #FFE6D5;
+  --nav-link-hover: #FFA94D;
+
+  --btn-cta-bg: #D9381E;
+  --btn-cta-hover: #B0250F;
+  --btn-cta-text: #FFFFFF;
+
+  --btn-secondary-bg: #E8590C;
+  --btn-secondary-hover: #C2410C;
+  --btn-secondary-text: #FFFFFF;
+
+  --btn-theme-bg: rgba(255, 230, 213, 0.15);
+  --btn-theme-border: rgba(255, 230, 213, 0.3);
+  --btn-theme-text: #FFE6D5;
+  --btn-theme-hover: #FFA94D;
+
+  --border-subtle: rgba(232, 89, 12, 0.2);
+  --border-input: #F59F00;
+  --focus-outline: #E8590C;
+  --card-shadow: 0 4px 18px rgba(66, 12, 19, 0.08);
+  --card-shadow-hover: 0 8px 24px rgba(232, 89, 12, 0.18);
+
+  /* Transições Suaves */
+  --transition-fast: 0.2s ease;
+  --transition-default: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+/* Modo Escuro */
+[data-theme="dark"] {
+  --bg-main: #140E0C;
+  --bg-header: #0E0908;
+  --bg-footer: #1A070B;
+  --bg-card: #1F1512;
+  --bg-card-highlight: #2A1C17;
+  --bg-input: #261A16;
+
+  --text-main: #FDF2EB;
+  --text-heading: #FFD8A8;
+  --text-card-title: #FFA94D;
+  --text-muted: #C2ABA0;
+  --text-light: #FDF2EB;
+
+  --nav-link-color: #FFD8A8;
+  --nav-link-hover: #FFA94D;
+
+  --btn-cta-bg: #E03131;
+  --btn-cta-hover: #FF6B6B;
+  --btn-cta-text: #FFFFFF;
+
+  --btn-secondary-bg: #D97706;
+  --btn-secondary-hover: #F59E0B;
+  --btn-secondary-text: #140E0C;
+
+  --btn-theme-bg: rgba(255, 216, 168, 0.15);
+  --btn-theme-border: rgba(255, 216, 168, 0.3);
+  --btn-theme-text: #FFD8A8;
+  --btn-theme-hover: #FFA94D;
+
+  --border-subtle: rgba(255, 169, 77, 0.25);
+  --border-input: #F59F00;
+  --focus-outline: #FFA94D;
+  --card-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+  --card-shadow-hover: 0 8px 24px rgba(245, 159, 0, 0.15);
+}
+
+/* ==========================================================================
+   Reset & Estilos Globais
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  line-height: 1.6;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Foco acessível WCAG */
+:focus-visible {
+  outline: 2px solid var(--focus-outline);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   Tipografia
+   ========================================================================== */
+h1, h2, h3, h4 {
+  color: var(--text-heading);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 2.75rem;
+}
+
+h2 {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  color: var(--text-heading);
+  position: relative;
+  display: inline-block;
+}
+
+h2::after {
+  content: '';
+  display: block;
+  width: 48px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--color-warm-red), var(--color-warm-orange), var(--color-warm-yellow));
+  border-radius: 2px;
+  margin-top: 6px;
+}
+
+.contact-section h2::after {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+h3 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+p {
+  margin-bottom: 1rem;
+}
+
+/* ==========================================================================
+   Componentes & Botões
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 10px 22px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: 24px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: var(--transition-default);
+}
+
+.btn-primary {
+  background-color: var(--btn-cta-bg);
+  color: var(--btn-cta-text);
+  box-shadow: 0 4px 12px rgba(217, 56, 30, 0.25);
+}
+
+.btn-primary:hover {
+  background-color: var(--btn-cta-hover);
+  box-shadow: 0 6px 16px rgba(217, 56, 30, 0.4);
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background-color: var(--btn-secondary-bg);
+  color: var(--btn-secondary-text);
+  box-shadow: 0 4px 12px rgba(232, 89, 12, 0.25);
+}
+
+.btn-secondary:hover {
+  background-color: var(--btn-secondary-hover);
+  box-shadow: 0 6px 16px rgba(232, 89, 12, 0.4);
+  transform: translateY(-2px);
+}
+
+.card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: var(--card-shadow);
+  transition: var(--transition-default);
+}
+
+.card:hover {
+  border-color: var(--color-warm-orange);
+  box-shadow: var(--card-shadow-hover);
+  transform: translateY(-3px);
+}
+
+.card-title {
+  color: var(--text-card-title);
+  font-weight: 700;
+  font-size: 1.25rem;
+  margin-top: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.section {
+  padding: 5rem 1.5rem;
+}
+
+/* ==========================================================================
+   Header, Navegação & Toggle de Tema
+   ========================================================================== */
+.site-header {
+  background-color: var(--bg-header);
+  color: var(--text-light);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+  transition: background-color 0.3s ease;
+}
+
+.nav-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0.9rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.brand-logo {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-light);
+  text-decoration: none;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.brand-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-warm-yellow);
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 1.25rem;
+}
+
+.nav-links a {
+  color: var(--nav-link-color);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: var(--transition-default);
+  padding: 0.3rem 0.5rem;
+  border-radius: 6px;
+}
+
+.nav-links a:hover {
+  color: var(--nav-link-hover);
+  background-color: rgba(255, 169, 77, 0.12);
+}
+
+/* Botão de Alternância de Tema */
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background-color: var(--btn-theme-bg);
+  border: 1px solid var(--btn-theme-border);
+  color: var(--btn-theme-text);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-default);
+}
+
+.theme-toggle-btn:hover {
+  background-color: var(--color-warm-orange);
+  border-color: var(--color-warm-orange);
+  color: #FFFFFF;
+  transform: scale(1.04);
+}
+
+.theme-icon {
+  font-size: 1rem;
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.theme-toggle-btn:hover .theme-icon {
+  transform: rotate(15deg);
+}
+
+/* ==========================================================================
+   Seção Hero
+   ========================================================================== */
+.hero-section {
+  background: linear-gradient(180deg, var(--bg-card-highlight) 0%, var(--bg-main) 100%);
+  text-align: center;
+  padding: 5rem 1.5rem 4rem;
+}
+
+.hero-avatar {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  border: 4px solid var(--color-warm-orange);
+  object-fit: cover;
+  box-shadow: 0 8px 20px rgba(232, 89, 12, 0.25);
+  transition: transform 0.3s ease;
+}
+
+.hero-avatar:hover {
+  transform: scale(1.05);
+}
+
+.hero-name {
+  color: var(--text-heading);
+  margin-top: 1.25rem;
+  font-size: 2.75rem;
+}
+
+.hero-bio {
+  color: var(--text-muted);
+  font-size: 1.15rem;
+  max-width: 650px;
+  margin: 1rem auto 2rem;
+}
+
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   Seção Sobre Mim
+   ========================================================================== */
+.about-section .about-card {
+  background-color: var(--bg-card);
+  border-left: 5px solid var(--color-warm-red);
+}
+
+.about-text {
+  color: var(--text-main);
+  line-height: 1.8;
+  max-width: 800px;
+}
+
+/* ==========================================================================
+   Seção Projetos
+   ========================================================================== */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.project-thumb {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+}
+
+.project-body {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  justify-content: space-between;
+  margin-top: 0.5rem;
+}
+
+.project-desc {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin-bottom: 1.25rem;
+}
+
+/* ==========================================================================
+   Seção Qualificações
+   ========================================================================== */
+.qualifications-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.qualification-item {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--color-warm-orange);
+}
+
+.qualification-item b {
+  color: var(--color-warm-orange);
+}
+
+.qualification-date {
+  color: var(--color-warm-yellow);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.qualification-desc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-top: 0.35rem;
+}
+
+/* ==========================================================================
+   Seção Depoimentos
+   ========================================================================== */
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.testimonial-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-top: 3px solid var(--color-warm-yellow);
+}
+
+.testimonial-quote {
+  font-style: italic;
+  color: var(--text-main);
+  margin-bottom: 1rem;
+}
+
+.testimonial-author {
+  font-weight: 700;
+  color: var(--text-card-title);
+}
+
+.testimonial-role {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Seção Contato & Formulário (Centralizado)
+   ========================================================================== */
+.contact-section {
+  text-align: center;
+}
+
+.contact-section h2 {
+  text-align: center;
+}
+
+.contact-container {
+  max-width: 500px;
+  margin: 0 auto;
+  text-align: left;
+  border-top: 4px solid var(--color-warm-red);
+}
+
+.form-group {
+  margin-bottom: 1.25rem;
+}
+
+.form-label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+  color: var(--text-main);
+  font-size: 0.95rem;
+}
+
+.form-input,
+.form-textarea {
+  width: 100%;
+  padding: 10px 14px;
+  background-color: var(--bg-input);
+  color: var(--text-main);
+  border: 1.5px solid var(--border-input);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  transition: var(--transition-default);
+}
+
+.form-input:focus,
+.form-textarea:focus {
+  border-color: var(--color-warm-red);
+  box-shadow: 0 0 0 3px rgba(232, 89, 12, 0.25);
+  outline: none;
+}
+
+.form-textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+/* ==========================================================================
+   Rodapé
+   ========================================================================== */
+.site-footer {
+  background-color: var(--bg-footer);
+  color: var(--text-light);
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  transition: background-color 0.3s ease;
+}
+
+.footer-content {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.footer-copy {
+  color: var(--text-light);
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+}
+
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.social-btn {
+  background-color: rgba(255, 230, 213, 0.1);
+  color: var(--text-light);
+  border: 1px solid rgba(255, 230, 213, 0.25);
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: var(--transition-default);
+}
+
+.social-btn:hover {
+  background-color: var(--color-warm-orange);
+  border-color: var(--color-warm-orange);
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   Responsividade
+   ========================================================================== */
+@media (max-width: 768px) {
+  .nav-container {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .nav-right {
+    flex-direction: column;
+    width: 100%;
+    gap: 1rem;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+
+  h1 {
+    font-size: 2.2rem;
+  }
+
+  .section {
+    padding: 3.5rem 1rem;
+  }
+}
